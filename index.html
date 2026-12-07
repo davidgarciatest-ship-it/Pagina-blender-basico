@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origen 3D | Blender desde el punto cero</title>
+<meta name="description" content="Sitio educativo para aprender los fundamentos de Blender: contenidos, simulador 3D y evaluación.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+<header class="top">
+<a class="brand" href="#inicio"><img src="img/logo.svg" alt="" width="34" height="34"><span>Origen <em>3D</em></span></a>
+<button id="burger" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" aria-label="Principal">
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li class="has-sub"><button aria-expanded="false">Aprender</button>
+<ul class="sub">
+<li><a href="#introduccion">2 Introducción</a></li><li><a href="#interfaz">3 Interfaz</a></li><li><a href="#navegacion">4 Navegación 3D</a></li><li><a href="#ejes">5 Ejes y coordenadas</a></li><li><a href="#objetos">6 Objetos básicos</a></li><li><a href="#transformaciones">7 Transformaciones</a></li><li><a href="#modos">8 Modos de trabajo</a></li><li><a href="#malla">9 Componentes de una malla</a></li><li><a href="#atajos">10 Atajos de teclado</a></li><li><a href="#primer-modelado">11 Primer modelado 3D</a></li>
+</ul></li>
+<li><a href="#simulador">Practicar</a></li>
+<li><a href="#evaluacion">Evaluar</a></li>
+<li><a href="#creditos">Créditos</a></li>
+</ul>
+<button id="tema" aria-pressed="false">Modo oscuro</button>
+</nav>
+<span id="etapa">Sección 1 de 14</span>
+<div id="prog"><i></i></div>
+</header>
+
+<main>
+<section id="inicio" data-n="1" class="hero">
+<div>
+<h1>Aprende Blender desde el punto cero</h1>
+<p>Un recorrido para quienes nunca abrieron el programa: lee los conceptos, practica en un simulador 3D y comprueba lo que aprendiste.</p>
+<div class="acciones"><a class="btn" href="#introduccion">Empezar el recorrido</a><a class="btn sec" href="#simulador">Ir al simulador</a></div>
+<ol class="etapas"><li><b>Aprender</b> conceptos y atajos</li><li><b>Practicar</b> en un simulador 3D</li><li><b>Evaluar</b> con calificación automática</li></ol>
+</div>
+<svg class="hero-logo" viewBox="0 0 100 100" role="img" aria-label="Tres planos que se unen en el origen, con los ejes X, Y y Z">
+<polygon points="50,50 15,70 15,30 50,10" fill="#5B47E0"/><polygon points="50,50 85,70 85,30 50,10" fill="#3B2DA8"/><polygon points="50,50 15,70 50,90 85,70" fill="#8F7FF5"/>
+<g stroke-width="3" stroke-linecap="round" fill="none"><line class="ln" x1="50" y1="50" x2="50" y2="10" stroke="#3B82F6"/><line class="ln" x1="50" y1="50" x2="15" y2="70" stroke="#E5484D"/><line class="ln" x1="50" y1="50" x2="85" y2="70" stroke="#3FB950"/></g>
+<circle cx="50" cy="50" r="6.5" fill="#FFB703" stroke="#1B1A26" stroke-width="1.5"/>
+</svg>
+</section>
+
+<section id="introduccion" data-n="2">
+<h2>2. Introducción a Blender</h2>
+<div class="grid">
+<article class="card"><h3>Qué es</h3><p>Blender es una suite de creación 3D gratuita y de código abierto. Reúne modelado, animación, simulación, render, composición y edición de video en un solo programa.</p></article>
+<article class="card"><h3>Características</h3><p>Funciona en Windows, macOS y Linux con la misma interfaz y pide pocos recursos comparado con otras suites 3D. Tiene una comunidad activa que comparte tutoriales y ayuda.</p></article>
+<article class="card"><h3>Por qué importa</h3><p>Es gratis, así que cualquier estudiante puede practicar modelado 3D en casa. Además exporta archivos STL, el formato que usan las impresoras 3D.</p></article>
+<article class="card"><h3>Dónde se usa</h3><ul class="chips"><li>Animación</li><li>Videojuegos</li><li>Motion graphics</li><li>Series de TV</li><li>Arte conceptual</li><li>Comerciales</li><li>Cine</li></ul></article>
+</div>
+</section>
+
+<section id="interfaz" data-n="3">
+<h2>3. Interfaz de Blender</h2>
+<p class="lead">La pantalla se divide en áreas y cada una contiene un editor. Toca un área de la captura para ver qué hace.</p>
+<div class="dos">
+<svg class="iface shot" viewBox="0 0 1599 1199" role="group" aria-label="Captura de Blender 5.3 con áreas que se pueden seleccionar"><image href="img/interfaz-blender.png" width="1599" height="1199"/><g class="area" tabindex="0" role="button" data-t="Visor 3D" data-d="Es el área principal: aquí ves la escena, navegas y modelas. Su encabezado trae Modo Objeto, Vista, Seleccionar, Agregar y Objeto. Los atajos G, R y S funcionan con el cursor sobre esta área."><rect x="2" y="74" width="1310" height="974"/></g><g class="area" tabindex="0" role="button" data-t="Barra superior" data-d="Reúne los menús (Archivo, Editar, Procesar, Ventana y Ayuda) y las pestañas de espacios de trabajo, como Genérico, Modelar o Esculpir. Cada pestaña es una disposición de pantalla pensada para una tarea."><rect x="0" y="24" width="1599" height="26"/></g><g class="area" tabindex="0" role="button" data-t="Barra de herramientas" data-d="Herramientas de uso frecuente: seleccionar, mover, rotar, escalar y medir. Está a la izquierda del visor 3D."><rect x="8" y="106" width="44" height="378"/></g><g class="area" tabindex="0" role="button" data-t="Gizmo de navegación" data-d="Arrástralo para orbitar la vista y toca una letra para mirar la escena desde ese eje. Debajo tiene botones para acercar y desplazar."><rect x="1218" y="108" width="90" height="205"/></g><g class="area" tabindex="0" role="button" data-t="Outliner" data-d="Lista de lo que hay en la escena. Aquí aparecen Camera, Cube y Light dentro de Collection. El ojo oculta o muestra cada objeto."><rect x="1318" y="50" width="279" height="196"/></g><g class="area" tabindex="0" role="button" data-t="Propiedades" data-d="Ajustes del objeto activo, que ahora es Cube. El panel Transformación muestra su Posición, Rotación y Escala."><rect x="1318" y="250" width="279" height="878"/></g><g class="area" tabindex="0" role="button" data-t="Línea de tiempo" data-d="Controla los fotogramas de una animación, del 1 al 250 por defecto. En este taller casi no se usa."><rect x="2" y="1052" width="1310" height="78"/></g></svg>
+<div id="area-info" class="card" aria-live="polite"><h3>Elige un área</h3><p>Toca o selecciona con el teclado cualquier zona de la captura.</p></div>
+</div>
+<p class="nota">Muchos atajos dependen del área donde está el cursor. Con Ctrl + Espacio maximizas el área bajo el cursor y con el mismo atajo la restauras.</p>
+</section>
+
+<section id="navegacion" data-n="4">
+<h2>4. Navegación 3D</h2>
+<p class="lead">Moverte en el espacio 3D es lo primero que se practica. Se hace con el mouse sobre el visor 3D.</p>
+<div class="grid">
+<article class="card"><h3>Orbitar</h3><p>Gira la vista alrededor de la escena.</p><p><kbd>Botón central</kbd> y arrastrar</p></article>
+<article class="card"><h3>Desplazar</h3><p>Mueve la vista hacia los lados, arriba y abajo.</p><p><kbd>Shift</kbd> + <kbd>Botón central</kbd> y arrastrar</p></article>
+<article class="card"><h3>Acercar y alejar</h3><p>Cambia la distancia a lo que miras.</p><p><kbd>Rueda</kbd> del mouse</p></article>
+<article class="card"><h3>¿Te perdiste?</h3><p><kbd>Home</kbd> muestra todos los objetos. El punto <kbd>.</kbd> del teclado numérico enfoca el objeto seleccionado.</p></article>
+<article class="card"><h3>¿Sin botón central?</h3><p>En Preferencias activa la opción Emulate 3 Button Mouse y usa <kbd>Alt</kbd> + clic izquierdo para orbitar.</p></article>
+</div>
+</section>
+
+<section id="ejes" data-n="5">
+<h2>5. Ejes y coordenadas</h2>
+<p class="lead">Cada punto del espacio se ubica con tres números (x, y, z). El punto (3, 4, 5) está a 3 unidades en X, 4 en Y y 5 en Z, contadas desde el origen (0, 0, 0).</p>
+<div class="dos">
+<div>
+<svg class="axes" viewBox="0 0 360 260" role="img" aria-label="Ejes X, Y y Z que salen del origen">
+<g stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"><line x1="40" y1="170" x2="150" y2="170"/><line x1="70" y1="226" x2="150" y2="170"/><line x1="150" y1="170" x2="150" y2="240"/></g>
+<line class="ax" id="ax-x" x1="150" y1="170" x2="320" y2="170"/><line class="ax" id="ax-y" x1="150" y1="170" x2="250" y2="100"/><line class="ax" id="ax-z" x1="150" y1="170" x2="150" y2="25"/>
+<text class="lx" x="326" y="177">X</text><text class="ly" x="256" y="98">Y</text><text class="lz" x="158" y="30">Z</text>
+<circle cx="150" cy="170" r="6" fill="#FFB703" stroke="#1B1A26" stroke-width="1.5"/>
+<text x="162" y="194" fill="var(--mu)" font-size="12">origen (0, 0, 0)</text>
+</svg>
+<div class="sel" role="group" aria-label="Elegir eje"><button data-a="x" aria-pressed="false">X</button><button data-a="y" aria-pressed="false">Y</button><button data-a="z" aria-pressed="false">Z</button></div>
+</div>
+<div>
+<div id="axes-info" class="card" aria-live="polite"><h3>Elige un eje</h3><p>Pulsa X, Y o Z para resaltarlo en el esquema.</p></div>
+<p class="nota">Para recordar los colores, piensa en RGB: rojo es X, verde es Y y azul es Z. Con el teclado numérico cambias de vista: <kbd>7</kbd> arriba, <kbd>1</kbd> frente y <kbd>3</kbd> derecha. Con <kbd>Ctrl</kbd> ves el lado opuesto.</p>
+</div>
+</div>
+</section>
+
+<section id="objetos" data-n="6">
+<h2>6. Objetos básicos</h2>
+<p class="lead">Casi todo modelo 3D empieza con una forma básica, llamada primitiva. Se agregan con <kbd>Shift</kbd> + <kbd>A</kbd> o desde el menú Agregar del visor 3D.</p>
+<div class="grid"><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 12 80 28v36L50 80 20 64V28z"/><path d="M20 28l30 16 30-16M50 44v36"/></svg><h3>Cubo</h3><p>Tiene 8 vértices, 12 aristas y 6 caras. Es la base de cajas, muebles y edificios.</p></article><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="45" r="34"/><ellipse class="n" cx="50" cy="45" rx="34" ry="11"/><ellipse class="n" cx="50" cy="45" rx="13" ry="34"/></svg><h3>Esfera</h3><p>En el menú aparece como Esfera. Es una esfera UV: se arma con anillos y segmentos de caras cuadradas, con triángulos en los polos.</p></article><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><path d="M22 24v42a28 11 0 0 0 56 0V24"/><ellipse cx="50" cy="24" rx="28" ry="11"/></svg><h3>Cilindro</h3><p>Dos extremos circulares unidos por caras verticales. Sirve para mangos, varillas, pilares y barriles.</p></article><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 10 22 66a28 11 0 0 0 56 0z"/></svg><h3>Cono</h3><p>Una base circular que termina en punta. Con 4 vértices en la base se convierte en pirámide.</p></article><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><path d="M12 62 38 28h52L64 62z"/></svg><h3>Plano</h3><p>Una sola cara cuadrada, sin grosor. Se usa para pisos, paredes, mesas y espejos.</p></article><article class="card"><svg class="fig" viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="45" rx="40" ry="26"/><ellipse class="h" cx="50" cy="45" rx="15" ry="8"/></svg><h3>Toroide</h3><p>Forma de dona. Sirve para anillos, tubos curvos y detalles redondeados.</p></article></div>
+<p class="nota">Los objetos nuevos aparecen en el cursor 3D, la mira roja y blanca que ves en el centro del cubo inicial.</p>
+</section>
+<section id="transformaciones" data-n="7">
+<h2>7. Transformaciones</h2>
+<p class="lead">Transformar un objeto es cambiar su posición, su orientación o su tamaño. Son tres operaciones y cada una tiene su tecla.</p>
+<div class="grid"><article class="card tr" data-t="mover"><div class="pista"><i class="cuad"></i></div><h3>Mover <kbd>G</kbd></h3><p>Cambia la posición del objeto en el espacio.</p><button class="ver">Ver el movimiento</button></article><article class="card tr" data-t="rotar"><div class="pista"><i class="cuad"></i></div><h3>Rotar <kbd>R</kbd></h3><p>Cambia hacia dónde mira el objeto. Con <kbd>R</kbd> dos veces seguidas la rotación es libre.</p><button class="ver">Ver el movimiento</button></article><article class="card tr" data-t="escalar"><div class="pista"><i class="cuad"></i></div><h3>Escalar <kbd>S</kbd></h3><p>Cambia el tamaño. Si el mouse cruza al otro lado del punto de pivote, el objeto se voltea.</p><button class="ver">Ver el movimiento</button></article></div>
+<ol class="pasos"><li>Selecciona el objeto.</li><li>Pulsa <kbd>G</kbd>, <kbd>R</kbd> o <kbd>S</kbd> una sola vez.</li><li>Mueve el mouse y mira cómo cambia.</li><li>Confirma con clic izquierdo o cancela con <kbd>Esc</kbd>.</li></ol>
+<p class="nota">Para limitar el cambio a un eje, pulsa <kbd>X</kbd>, <kbd>Y</kbd> o <kbd>Z</kbd> después de la tecla. Los valores finales se leen en el panel Transformación de Propiedades: el cubo inicial tiene Posición 0 m, Rotación 0° y Escala 1.000.</p>
+</section>
+<section id="modos" data-n="8">
+<h2>8. Modos de trabajo</h2>
+<p class="lead">Un modo define qué parte del objeto estás tocando. Se cambia en el menú de la esquina superior izquierda del visor, que ahora dice Modo Objeto, o con <kbd>Tab</kbd>.</p>
+<div class="dos">
+<div class="card"><svg id="cubo-m" class="cubo-m" viewBox="0 0 100 90" role="img" aria-label="Cubo que alterna entre modo objeto y modo edición"><path d="M50 12 80 28v36L50 80 20 64V28z"/><path d="M20 28l30 16 30-16M50 44v36"/><path class="vs" d="M50 12h0M80 28h0M50 44h0M20 28h0M20 64h0M50 80h0M80 64h0"/></svg>
+<p id="modo-txt" aria-live="polite"><b>Modo Objeto.</b> Mueves, rotas y escalas el objeto completo.</p><button id="modo-btn">Cambiar de modo (Tab)</button></div>
+<div class="pila">
+<article class="card"><h3>Modo Objeto</h3><p>Trabajas con objetos completos: los seleccionas, los colocas en la escena y cambias su tamaño. Al moverlo, cambia la posición de su origen.</p></article>
+<article class="card"><h3>Modo Edición</h3><p>Trabajas con las partes del objeto: sus vértices, aristas y caras. Aquí cambias su forma. Mover esas partes no cambia el origen.</p></article>
+</div>
+</div>
+</section>
+<section id="malla" data-n="9">
+<h2>9. Componentes de una malla</h2>
+<p class="lead">Un objeto 3D es una malla: una red de puntos, líneas y superficies. Elige un componente para verlo en el cubo.</p>
+<div class="dos"><div><svg class="malla" viewBox="0 0 112 100" role="img" aria-label="Cubo con sus vértices, aristas y caras"><g class="fa"><polygon points="20,35 70,35 70,85 20,85"/><polygon points="20,35 70,35 92,15 42,15"/><polygon points="70,35 70,85 92,65 92,15"/></g><g class="base"><line x1="20" y1="35" x2="70" y2="35"/><line x1="70" y1="35" x2="70" y2="85"/><line x1="70" y1="85" x2="20" y2="85"/><line x1="20" y1="85" x2="20" y2="35"/><line x1="20" y1="35" x2="42" y2="15"/><line x1="70" y1="35" x2="92" y2="15"/><line x1="42" y1="15" x2="92" y2="15"/><line x1="92" y1="15" x2="92" y2="65"/><line x1="70" y1="85" x2="92" y2="65"/><line class="oc" x1="42" y1="15" x2="42" y2="65"/><line class="oc" x1="42" y1="65" x2="92" y2="65"/><line class="oc" x1="42" y1="65" x2="20" y2="85"/></g><g class="ed"><line x1="20" y1="35" x2="70" y2="35"/><line x1="70" y1="35" x2="70" y2="85"/><line x1="70" y1="85" x2="20" y2="85"/><line x1="20" y1="85" x2="20" y2="35"/><line x1="20" y1="35" x2="42" y2="15"/><line x1="70" y1="35" x2="92" y2="15"/><line x1="42" y1="15" x2="92" y2="15"/><line x1="92" y1="15" x2="92" y2="65"/><line x1="70" y1="85" x2="92" y2="65"/><line x1="42" y1="15" x2="42" y2="65"/><line x1="42" y1="65" x2="92" y2="65"/><line x1="42" y1="65" x2="20" y2="85"/></g><g class="vt"><circle cx="20" cy="35" r="5"/><circle cx="70" cy="35" r="5"/><circle cx="70" cy="85" r="5"/><circle cx="20" cy="85" r="5"/><circle cx="42" cy="15" r="5"/><circle cx="92" cy="15" r="5"/><circle cx="92" cy="65" r="5"/><circle cx="42" cy="65" r="5"/></g></svg>
+<div class="opt" role="group" aria-label="Elegir componente"><button data-m="v" aria-pressed="false">Vértices</button><button data-m="e" aria-pressed="false">Aristas</button><button data-m="f" aria-pressed="false">Caras</button></div></div>
+<div><div id="malla-info" class="card" aria-live="polite"><h3>Elige un componente</h3><p>Pulsa uno de los tres botones para resaltarlo.</p></div>
+<p class="nota">En Modo Edición cambias entre los tres con las teclas <kbd>1</kbd>, <kbd>2</kbd> y <kbd>3</kbd>. El origen del objeto, el punto naranja que se ve en el centro del cubo, no es un vértice.</p></div></div>
+</section>
+<section id="atajos" data-n="10">
+<h2>10. Atajos de teclado</h2>
+<p class="lead">Los atajos ahorran muchos clics. Escribe una tecla o una acción para filtrar la lista.</p>
+<label for="buscar" class="sr">Buscar atajo</label>
+<input id="buscar" type="search" placeholder="Prueba con Tab, mover o duplicar" autocomplete="off">
+<p id="atajos-n" class="cnt" aria-live="polite"></p>
+<div class="card scroll"><table class="tabla"><thead><tr><th>Atajo</th><th>Qué hace</th><th>Dónde</th></tr></thead><tbody id="atajos-tb"></tbody></table></div>
+<p class="nota">La mayoría funciona con el cursor sobre el visor 3D. Si tu teclado no tiene teclado numérico, usa el gizmo de navegación para cambiar de vista.</p>
+</section>
+<section id="primer-modelado" data-n="11">
+<h2>11. Primer modelado 3D</h2>
+<p class="lead">Vas a construir un robot sencillo con un cubo, una esfera y dos cilindros. Usarás casi todo lo que viste en este sitio: agregar, transformar y navegar.</p>
+<p class="nota">Cada paso muestra una ilustración del resultado esperado y, debajo, la captura real tomada en Blender 5.3.</p>
+<ol class="tuto"><li><h3>Prepara la escena</h3><p>Abre Blender y deja el cubo inicial. Guarda el archivo desde el menú Archivo con el nombre robot.blend.</p><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 1: cubo inicial centrado en el origen"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="new" x="90" y="95" width="60" height="60"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-1.png" alt="Captura del paso 1: prepara la escena" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-1.png</span><figcaption>Captura del paso 1: Guardando el proyecto como robot.blend desde el visor de archivos.</figcaption></figure></li><li><h3>El cuerpo</h3><p>Haz clic en Cube para seleccionarlo. En Propiedades, panel Transformación, haz doble clic en cada campo, escribe el valor y pulsa Enter.</p><table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><th>Posición</th><td>0</td><td>0</td><td>1.2</td></tr><tr><th>Escala</th><td>1</td><td>0.8</td><td>1.2</td></tr></table><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 2: el cuerpo apoyado en el suelo"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="new" x="90" y="53" width="60" height="72"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-2.png" alt="Captura del paso 2: el cuerpo" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-2.png</span><figcaption>Captura del paso 2: Cuerpo del robot con Posición Z 1.2 y Escala Y 0.8, Z 1.2.</figcaption></figure></li><li><h3>La cabeza</h3><p>Con el cursor sobre el visor 3D pulsa <kbd>Shift</kbd> + <kbd>A</kbd> y elige Malla, Esfera. El objeto nuevo queda seleccionado y aparece en el origen.</p><table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><th>Posición</th><td>0</td><td>0</td><td>3</td></tr><tr><th>Escala</th><td>0.6</td><td>0.6</td><td>0.6</td></tr></table><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 3: la cabeza sobre el cuerpo"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="old" x="90" y="53" width="60" height="72"/><circle class="new" cx="120" cy="35" r="18"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-3.png" alt="Captura del paso 3: la cabeza" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-3.png</span><figcaption>Captura del paso 3: Cabeza agregada con Malla, Esfera, con Posición Z 3 y Escala 0.6.</figcaption></figure></li><li><h3>El primer brazo</h3><p>Pulsa <kbd>Shift</kbd> + <kbd>A</kbd> y elige Malla, Cilindro. Escribe estos valores.</p><table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><th>Posición</th><td>1.2</td><td>0</td><td>1.6</td></tr><tr><th>Escala</th><td>0.2</td><td>0.2</td><td>0.8</td></tr></table><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 4: el primer brazo"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="old" x="90" y="53" width="60" height="72"/><circle class="old" cx="120" cy="35" r="18"/><rect class="new" x="150" y="53" width="12" height="48"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-4.png" alt="Captura del paso 4: el primer brazo" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-4.png</span><figcaption>Captura del paso 4: Primer brazo agregado con Malla, Cilindro, con Posición X 1.2.</figcaption></figure></li><li><h3>El segundo brazo</h3><p>Con el primer brazo seleccionado pulsa <kbd>Shift</kbd> + <kbd>D</kbd> y enseguida <kbd>Esc</kbd>: Esc cancela el movimiento, pero la copia se queda. Luego cambia solo la Posición X.</p><table class="vals"><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr><tr><th>Posición</th><td>-1.2</td><td>0</td><td>1.6</td></tr><tr><th>Escala</th><td>0.2</td><td>0.2</td><td>0.8</td></tr></table><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 5: los dos brazos"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="old" x="90" y="53" width="60" height="72"/><circle class="old" cx="120" cy="35" r="18"/><rect class="old" x="150" y="53" width="12" height="48"/><rect class="new" x="78" y="53" width="12" height="48"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-5.png" alt="Captura del paso 5: el segundo brazo" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-5.png</span><figcaption>Captura del paso 5: Segundo brazo duplicado: Cilindro.001 con Posición X -1.2.</figcaption></figure></li><li><h3>Revisa desde varios lados</h3><p>Con el cursor sobre el visor, orbita con el botón central. Prueba el teclado numérico: <kbd>1</kbd> de frente y <kbd>3</kbd> desde la derecha. Si te pierdes, pulsa <kbd>Home</kbd>.</p><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 6: vista frontal del robot"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="old" x="90" y="53" width="60" height="72"/><circle class="old" cx="120" cy="35" r="18"/><rect class="old" x="150" y="53" width="12" height="48"/><rect class="old" x="78" y="53" width="12" height="48"/><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-6.png" alt="Captura del paso 6: revisa desde varios lados" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-6.png</span><figcaption>Captura del paso 6: El robot visto desde otro ángulo después de orbitar la vista.</figcaption></figure></li><li><h3>Nombra y guarda</h3><p>En el Outliner haz doble clic sobre cada nombre y cámbialo por Cuerpo, Cabeza y Brazo. Guarda otra vez desde el menú Archivo.</p><figure class="ilus"><svg viewBox="0 0 240 165" role="img" aria-label="Ilustración del paso 7: robot terminado con sus partes nombradas"><line class="gr" x1="10" y1="125" x2="230" y2="125"/><rect class="old" x="90" y="53" width="60" height="72"/><circle class="old" cx="120" cy="35" r="18"/><rect class="old" x="150" y="53" width="12" height="48"/><rect class="old" x="78" y="53" width="12" height="48"/><text x="105" y="95">Cuerpo</text><text x="147" y="33">Cabeza</text><text x="166" y="80">Brazo</text><text x="30" y="80">Brazo</text><circle cx="120" cy="125" r="4" fill="#FFB703" stroke="#1B1A26" stroke-width="1.2"/><g stroke-width="2" stroke-linecap="round"><line x1="14" y1="150" x2="40" y2="150" stroke="#E5484D"/><line x1="14" y1="150" x2="14" y2="124" stroke="#3B82F6"/></g><text x="43" y="153">X</text><text x="9" y="120">Z</text></svg><figcaption>Ilustración del paso, en vista frontal. No es una captura de Blender.</figcaption></figure><figure class="cap"><img src="img/paso-7.png" alt="Captura del paso 7: nombra y guarda" onerror="this.remove()"><span class="ph">Tu captura va aquí: img/paso-7.png</span><figcaption>Captura del paso 7: Objetos renombrados en el Outliner: Cuerpo, Cabeza y los dos brazos.</figcaption></figure></li></ol>
+<article class="card" style="margin-top:16px"><h3>Reto extra</h3><p>Agrega un cono como antena con <kbd>Shift</kbd> + <kbd>A</kbd> y gira un brazo con <kbd>R</kbd> para que parezca que saluda.</p></article>
+</section>
+<section id="simulador" data-n="12">
+<h2>12. Simulador 3D</h2>
+<p class="lead">Practica sin instalar nada. Pon el mouse sobre el visor y usa los mismos atajos de Blender. Si usas celular o no tienes botón central, usa los botones de abajo. Cumple las 8 misiones.</p>
+<div class="sim">
+<div>
+<canvas id="sim" tabindex="0" aria-label="Visor 3D del simulador"></canvas>
+<p id="sim-msg" class="cnt" aria-live="polite"></p>
+<div class="simbar" role="group" aria-label="Controles del simulador">
+<button class="sb" data-k="g">Mover (G)</button><button class="sb" data-k="r">Rotar (R)</button><button class="sb" data-k="s">Escalar (S)</button>
+<button class="sb" data-k="x">Eje X</button><button class="sb" data-k="y">Eje Y</button><button class="sb" data-k="z">Eje Z</button>
+<button class="sb" data-k="Tab">Objeto / Edición (Tab)</button><button class="sb" id="sim-addb">Agregar (Shift + A)</button>
+</div>
+<div class="simbar" role="group" aria-label="Navegación con botones">
+<button class="sb" data-nav="orbit" aria-pressed="false">Orbitar</button><button class="sb" data-nav="pan" aria-pressed="false">Desplazar</button><button class="sb" data-nav="zoom" aria-pressed="false">Zoom</button>
+</div>
+<div id="sim-add" class="simbar" hidden><button class="sb" data-t="cubo">Cubo</button><button class="sb" data-t="esfera">Esfera</button><button class="sb" data-t="cilindro">Cilindro</button><button class="sb" data-t="cono">Cono</button><button class="sb" data-t="plano">Plano</button></div>
+</div>
+<div>
+<div class="card"><h3>Misiones: <span id="sim-n"></span></h3><ol id="sim-m" class="mis"></ol><p id="sim-fin"></p>
+<div class="simbar"><button class="sb" id="sim-pista">Pista</button><button class="sb" id="sim-reset">Reiniciar</button></div></div>
+<div class="card" style="margin-top:16px"><h3>Propiedades</h3><p id="sim-prop" class="mono"></p></div>
+</div>
+</div>
+<p class="nota">Teclas del visor: <kbd>Botón central</kbd> orbita, <kbd>Shift</kbd> + <kbd>Botón central</kbd> desplaza, <kbd>Rueda</kbd> hace zoom, <kbd>G</kbd> <kbd>R</kbd> <kbd>S</kbd> transforman, <kbd>X</kbd> <kbd>Y</kbd> <kbd>Z</kbd> limitan el eje, <kbd>Esc</kbd> cancela, <kbd>Shift</kbd> + <kbd>D</kbd> duplica, <kbd>X</kbd> borra, <kbd>Home</kbd> centra y el teclado numérico <kbd>1</kbd> <kbd>3</kbd> <kbd>7</kbd> cambia de vista.</p>
+</section>
+<section id="evaluacion" data-n="13">
+<h2>13. Evaluación de conocimientos</h2>
+<p class="lead">Responde las 12 preguntas y pulsa Calificar. Todas valen lo mismo y la nota final es sobre 10.</p>
+<form id="quiz" novalidate>
+<div id="quiz-qs"></div>
+<p id="quiz-aviso" class="aviso" role="alert"></p>
+<div class="simbar"><button type="submit" class="btn">Calificar evaluación</button><button type="button" class="sb" id="quiz-reset">Reiniciar evaluación</button></div>
+</form>
+<div id="quiz-res" class="card res" aria-live="polite" hidden></div>
+</section>
+<section id="creditos" data-n="14">
+<h2>14. Créditos y referencias</h2>
+<div class="grid">
+<article class="card"><h3>Autor</h3><p>David Sebastian García Torres</p><p>Dibujo Técnico, Tercero de Bachillerato.<br>Docente: Lic. Paul Zavala.</p></article>
+<article class="card"><h3>Herramientas</h3><p>Visual Studio Code, HTML5, CSS3, JavaScript, Blender 5.3 y GitHub Pages. Se usó Claude (Anthropic) como apoyo para investigar, programar y diseñar.</p></article>
+<article class="card"><h3>Recursos gráficos</h3><p>El logo, las ilustraciones y el simulador son de elaboración propia. Las capturas de pantalla son del autor, tomadas en Blender 5.3. Tipografías: Sora, Inter y JetBrains Mono (Google Fonts, licencia SIL OFL).</p></article>
+</div>
+<h3 style="margin-top:28px">Referencias</h3>
+<ul class="refs"><li>Blender Foundation. (s. f.). <i>About Blender</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/dev/getting_started/about/index.html">https://docs.blender.org/manual/en/dev/getting_started/about/index.html</a></li><li>Blender Foundation. (s. f.). <i>Mesh Primitives</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/5.2/modeling/meshes/primitives.html">https://docs.blender.org/manual/en/5.2/modeling/meshes/primitives.html</a></li><li>Blender Foundation. (s. f.). <i>Mesh Structure</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/3.1/modeling/meshes/structure.html">https://docs.blender.org/manual/en/3.1/modeling/meshes/structure.html</a></li><li>Blender Foundation. (s. f.). <i>Selecting Mesh Elements: Introduction</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/dev/modeling/meshes/selecting/introduction.html">https://docs.blender.org/manual/en/dev/modeling/meshes/selecting/introduction.html</a></li><li>Blender Foundation. (s. f.). <i>Viewpoint (navegación del visor 3D)</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/3.1/editors/3dview/navigate/viewpoint.html">https://docs.blender.org/manual/en/3.1/editors/3dview/navigate/viewpoint.html</a></li><li>Blender Foundation. (s. f.). <i>Duplicate</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/dev/scene_layout/object/editing/duplicate.html">https://docs.blender.org/manual/en/dev/scene_layout/object/editing/duplicate.html</a></li><li>Blender Foundation. (s. f.). <i>Undo & Redo</i>. Blender Reference Manual. <a href="https://docs.blender.org/manual/en/4.5/interface/undo_redo.html">https://docs.blender.org/manual/en/4.5/interface/undo_redo.html</a></li><li>Blender Foundation. (2026). <i>Blender 5.3 Release Notes: User Interface</i>. <a href="https://developer.blender.org/docs/release_notes/5.3/user_interface/">https://developer.blender.org/docs/release_notes/5.3/user_interface/</a></li></ul>
+<p class="nota">Blender es un software de la Blender Foundation. Este sitio es un proyecto educativo independiente.</p>
+</section>
+</main>
+<footer>Origen 3D, proyecto de Dibujo Técnico, Tercero de Bachillerato.</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
